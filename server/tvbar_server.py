@@ -19,6 +19,9 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(HERE, "..", "web")  # the repo layout; a copied server keeps the pages beside itself
+if not os.path.isdir(WEB):
+    WEB = HERE
 HKO = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?lang=tc&dataType="
 BUS = os.environ.get("TVBAR_BUS_URL")
 EPG_URL = "https://epg.pw/xmltv/epg_HK.xml"
@@ -194,7 +197,7 @@ class H(BaseHTTPRequestHandler):
             body = json.dumps(epg, ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
         elif self.path in ("/", "/index.html", "/home.html"):
-            body = open(os.path.join(HERE, "home.html" if self.path == "/home.html" else "index.html"), "rb").read()
+            body = open(os.path.join(WEB, "home.html" if self.path == "/home.html" else "index.html"), "rb").read()
             ctype = "text/html; charset=utf-8"
         else:
             self.send_error(404)
